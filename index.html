@@ -1,0 +1,844 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>SameQuestion · Review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f2;color:#182f34;font:16px/1.5 system-ui}header,main{max-width:1100px;margin:auto;padding:22px}header,.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}header{border-bottom:1px solid #ccd7d3}strong{font-size:23px;letter-spacing:-1px}strong span{color:#00796a}small,label{font-size:13px;font-weight:600;color:#526963}h1{font-size:32px;letter-spacing:-1px;margin:6px 0}button,select,input,textarea{border:1px solid #cbd7d3;border-radius:8px;background:white;color:inherit;padding:10px;font:inherit}button,select{cursor:pointer}button:hover{border-color:#008976}button.primary{background:#006b5c;color:white;padding-inline:18px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0}article,section{padding:20px;background:white;border:1px solid #dbe2df;border-radius:14px}textarea{display:block;width:100%;resize:vertical;line-height:1.6;margin:6px 0 12px}input{width:60px;text-align:center}h3{margin:0 0 14px}p{margin:8px 0}.issue{background:#fff2dd;color:#804321;padding:10px;border-radius:6px}#result{margin-bottom:16px;border-left:5px solid #008976}#reason{margin-bottom:0}footer{margin:14px 0;color:#526963;font-size:14px}@media(max-width:700px){.grid{grid-template-columns:1fr}main{padding:12px}}
+#fixes{margin-bottom:16px}#fixes small{display:block;margin:8px 0}#fixes button{margin:6px 8px 6px 0;color:#006b5c}#report{display:none}p{overflow-wrap:anywhere}.tools{margin-bottom:14px}#import{width:210px}@media print{header,main{display:none}#report{display:block}section{break-inside:avoid;margin-bottom:12px}body{background:white}}details,#reader{padding:16px;border:1px solid #cadbd5;margin:12px 0;background:white;border-radius:12px}summary{cursor:pointer;font-weight:600}details input{width:auto;max-width:100%}details input[type=file]{display:block;width:100%}button:disabled{opacity:.55}#readertext{white-space:pre-wrap}.blind main>*:not(#reader),.blind header{display:none}#reader[hidden]{display:none}:root{--ink:#20223e;--muted:#646b83;--line:#e3e5ef;--purple:#6543d9;--violet:#f0ebff;--teal:#008779;--shadow:0 3px 10px #27204b05,0 1px 2px #27204b04}
+body{font:15px/1.5 "Segoe UI",system-ui,sans-serif;background:#f6f7fc;color:var(--ink)}
+[hidden]{display:none!important}.ic{width:18px;height:18px;flex:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;fill:none;vertical-align:middle}
+header{background:white;max-width:none;padding:0;display:block;border-bottom:1px solid var(--line)}
+.top,main{max-width:1500px;margin:auto;padding:0 clamp(18px,3.4vw,58px)}
+.top,.brand,nav,.move,.title,.langhead,.keyline,.keyline label,.progressline,.choice,.row,.search,h2,button,#exports summary{display:flex;align-items:center;gap:9px}
+.top{min-height:74px;justify-content:space-between}.brand strong{font-size:23px;letter-spacing:-1px;font-weight:750}.brand strong span{color:var(--purple)}
+nav{gap:10px}button,select,input,textarea,#exports summary{border-radius:9px;border:1px solid #dfe1ec;font:inherit;color:var(--ink);background:white;transition:background .15s,border-color .15s,box-shadow .15s}
+button,select,#exports summary{font-size:14px;font-weight:600;justify-content:center;padding:10px 15px;min-height:40px}button{display:inline-flex}
+button:hover,select:hover{background:#f7f5ff;border-color:#c7bafa;color:#5131c3}
+button:focus-visible,textarea:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #a794ff70;outline-offset:2px}
+button.primary,#exports summary{background:var(--purple);color:white;border-color:transparent;box-shadow:0 2px 4px #4d2db61c}
+button.primary:hover,#exports summary:hover{background:#5432bf}
+#exports{position:relative;margin:0;padding:0;border:0}#exports summary::-webkit-details-marker{display:none}#exports .menu{position:absolute;top:49px;right:0;background:white;padding:6px;border:1px solid var(--line);box-shadow:0 12px 35px #30286521;width:184px;border-radius:14px;z-index:5}
+.menu button{justify-content:start;width:100%;border:0}#openReader{border-color:transparent}nav button .ic{color:var(--purple)}
+main{padding-top:26px;padding-bottom:32px}.layout{display:grid;grid-template-columns:clamp(242px,21vw,295px) minmax(0,1fr);gap:clamp(20px,2.3vw,36px)}
+aside,article,section,details,#reader{background:white;border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow);min-width:0}
+aside{padding:20px 15px 14px;position:sticky;top:18px;align-self:start;max-height:calc(100vh - 124px);display:flex;flex-direction:column}
+aside>.bar,.progressline{padding:0 4px}h2{font-size:18px;letter-spacing:-.5px;margin:0}h2 .ic{color:var(--purple)}
+#add{background:var(--violet);border:0;color:var(--purple);min-height:32px;width:32px;padding:0}#add:hover{background:#e3dcff}
+.progressline{justify-content:space-between;font-size:12px;color:var(--muted);font-weight:600;margin:17px 0 8px}#percent{color:var(--purple)}.track{height:6px;border-radius:5px;background:#eeeef6;margin:0 4px 19px;flex:none}#progress{height:100%;background:var(--purple);border-radius:5px;transition:width .25s}
+.search{position:relative}.search .ic{position:absolute;left:11px;color:#878ca1;width:16px}.search input{background:#fafbfe;text-align:left;padding:9px 8px 9px 34px;width:100%;font-size:13px}
+.tabs{display:flex;border-bottom:1px solid var(--line);margin:7px 0 10px}.tabs button{background:none;flex:1;min-height:42px;color:var(--muted);padding:0 2px;border:none;border-bottom:2px solid transparent;border-radius:0;font-size:13px}.tabs .selected{color:var(--purple);border-color:var(--purple)}
+#queue{position:relative;overflow:auto;scrollbar-width:thin;min-height:60px;scrollbar-color:#d8d7e6 transparent}
+.row{display:flex;justify-content:flex-start;font-weight:500;width:100%;font-size:13px;border:none;min-height:43px;padding:8px 9px;gap:11px;margin-bottom:3px;text-align:left}
+.row span:first-child{color:#767b90;font-weight:650;font-size:12px;font-variant-numeric:tabular-nums}
+.row span:nth-child(2){overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.row .ic{width:15px;height:15px}.flag{color:#df7041}.flag .ic{fill:#ffe6d8}.reviewed{color:var(--teal)}
+.row.active{background:#efebff;color:#5731c9;font-weight:650}.row.active span:first-child{color:inherit}
+#counts{display:block;padding:13px 5px 0;margin-top:10px;border-top:1px solid var(--line);font-size:12px}
+.desk{min-width:0}.heading{min-height:66px}.eyebrow{color:var(--purple);font-weight:750;letter-spacing:1.6px;font-size:11px}.title{gap:14px}
+h1{font-weight:730;font-size:clamp(26px,2.3vw,35px);line-height:1.24;margin:4px 0 0;letter-spacing:-1.25px}
+#badge{display:inline-flex;gap:6px;align-items:center;font-size:12px;font-weight:650;padding:4px 10px;border-radius:30px;margin-top:6px}
+#badge .ic{width:14px;height:14px}.bad{background:#fff0df;color:#a94b16}.good{background:#dbf7f1;color:#007668}
+.move{gap:6px}.move button{padding:0;width:38px;min-height:38px}.move select{font-size:13px;padding:8px;max-width:165px;min-height:38px;margin-right:4px}
+.grid{gap:18px;margin:18px 0;grid-template-columns:repeat(2,minmax(0,1fr))}article{padding:0;overflow:hidden;--accent:var(--purple);--pale:#f4f1ff;--tint:#dfd5ff}
+article.translation{--accent:#007f76;--pale:#eafaf6;--tint:#b5e7df}
+.langhead{padding:15px 20px;background:var(--pale);border-bottom:1px solid var(--tint);gap:10px}
+.monogram{background:var(--accent);color:white;font-size:13px;font-weight:750;display:grid;place-items:center;width:32px;height:32px;border-radius:9px}
+.translation .monogram{font-size:17px}.langhead h3{margin:0;font-size:18px;letter-spacing:-.4px}.meta{margin-left:auto;color:var(--accent);font-size:12px;font-weight:650}
+.sheet{padding:18px 21px 16px}.sheet label,small,label{color:var(--muted);font-size:13px;font-weight:600}
+textarea{font-size:15px;line-height:1.65;background:white;min-height:74px}
+#en,#ta{font-size:17px;font-weight:550;border-color:transparent;margin:3px 0 10px;padding:3px 0;line-height:1.6;min-height:62px}
+#ta{font-size:16px;font-family:"Nirmala UI",sans-serif}
+#en:hover,#ta:hover{background:#fafafe;border-color:var(--line)}
+.optionhead{margin-bottom:8px}.edit{min-height:26px;padding:1px 4px;font-size:12px;color:var(--accent);border:0;background:transparent;gap:5px}.edit .ic{width:14px;height:14px}
+.optionlist{display:grid;gap:8px}.choice{display:flex;width:100%;min-height:43px;padding:7px 11px;text-align:left;font-size:15px;font-weight:500;justify-content:flex-start;gap:11px;border:1px solid var(--line)}
+.choice span:first-child{background:#f1f3f8;color:#656b80;border-radius:7px;width:26px;height:26px;display:grid;place-items:center;font-size:13px;font-weight:650;flex:none}.choice span:nth-child(2){flex:1;overflow-wrap:anywhere}.choice span:last-child{color:var(--accent)}
+.choice.chosen,.choice:hover{border-color:var(--tint);background:var(--pale);color:var(--accent)}.choice.chosen span:first-child{background:var(--accent);color:white}.choice.chosen{font-weight:650}
+.keyline{justify-content:space-between;margin-top:16px;padding-top:13px;border-top:1px solid var(--line);flex-wrap:wrap}.keyline input{width:56px;padding:4px;font-size:14px;font-weight:700;color:var(--accent);background:var(--pale);border-color:var(--tint)}.keyline .ic{width:16px;color:var(--accent)}.keyline small{font-size:11px;font-weight:450}
+section{margin-bottom:16px;padding:20px 22px}section b{font-size:17px;letter-spacing:-.25px}section b .ic{color:var(--purple);margin-right:5px}
+#result{border:1px solid var(--line)}#result b{display:block;margin-bottom:13px}#result p{font-size:14px}
+#result .issue{background:#fff6e9;color:#884913;border-radius:9px;padding:10px 13px;font-weight:500}#result .critical{color:#a33146;background:#fff0f2}#result .review,#result .uncertain{background:#f2f3fc;color:#51557e}#result p:not(.issue){font-size:13px;margin:12px 0 0;color:var(--muted)}
+#fixes button{background:#edfaf6;border-color:#b8e6da}
+#papers:not([open]),#blind:not([open]){display:none}#papers,#blind{margin:0 0 22px}summary{color:var(--purple)}
+#notice:not(:empty){display:block;padding:10px;background:#ede8ff;margin:0 0 15px}#meaning small{display:block;margin-top:6px}
+#reader{max-width:800px;margin:auto}footer{font-size:13px;color:var(--muted)}input[type=checkbox]{accent-color:var(--purple)}
+@media(max-width:1050px){.layout{grid-template-columns:224px minmax(0,1fr);gap:16px}.sheet,.langhead{padding:14px}.keyline small{display:none}.top,main{padding-inline:18px}.grid{gap:12px}.bar>div{max-width:100%}#model{margin-bottom:5px}}
+@media(max-width:860px){.layout{display:block}aside{position:static;max-height:none;margin-bottom:20px;padding:12px 15px;display:grid;grid-template-columns:1fr 1fr;gap:10px}aside>.bar{grid-column:1}.progressline{margin:0}.track{display:none}.tabs{margin:0}.search{grid-row:2}#queue{grid-column:1/-1;display:flex;gap:6px;overflow-x:auto;min-height:40px}.row{width:auto;flex:none;min-height:36px;margin:0;background:#f6f7fb;gap:5px}.row span:nth-child(2),#counts{display:none}.row .ic{width:12px}.top{flex-wrap:wrap;gap:6px;padding-block:12px}.brand strong{font-size:21px}}
+@media(max-width:650px){.top,main{padding-inline:13px}nav{width:100%;gap:4px;justify-content:space-between}nav button,#exports summary{font-size:12px;gap:5px;padding:7px 8px;min-height:35px}.grid{grid-template-columns:1fr}.move select{display:none}section{padding:15px}.heading{gap:5px}#badge{font-size:11px;padding:4px 7px}.title{gap:6px}.move button{min-height:34px;width:32px}.sheet{padding:16px}.keyline small{display:block}.heading h1{font-size:23px}#model{display:block}.progressline{font-size:11px}h2{font-size:16px}.tabs button{font-size:12px}aside{padding:10px}.bar{gap:6px}main{padding-top:12px}}
+@media print{header,main{display:none!important}#report{display:block}}
+#en,#ta{field-sizing:content;max-height:260px;resize:vertical}#editora,#editorb{display:block}
+@media(max-height:580px) and (min-width:861px){aside{position:static;max-height:550px}}
+@media(max-width:860px){#queue{min-height:49px}.row{align-self:flex-start}}
+@media(min-width:861px){#queue{padding-right:3px}}
+</style>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true"><symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol><symbol id="i-reader" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol><symbol id="i-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4q4-3 8 0t7 0v10q-4 3-8 0t-7 0"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M3 6h1M3 12h1M3 18h1"/></symbol><symbol id="i-edit" viewBox="0 0 24 24"><path d="m4 16 12-12a2.8 2.8 0 0 1 4 4L8 20l-5 1zM14 6l4 4"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="M10 3c1.5 6 3 7.5 9 9-6 1.5-7.5 3-9 9-1.5-6-3-7.5-8-9 5-1.5 6.5-3 8-9M19 2v6m-3-3h6"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 8v5m0 3v.3M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0"/></symbol><symbol id="i-key" viewBox="0 0 24 24"><path d="M14 10a5 5 0 1 0-4 4l2-2 9 9M16 16l3-3M19 19l3-3"/></symbol><symbol id="i-compare" viewBox="0 0 24 24"><path d="M3 8h17l-4-4m5 12H4l4 4"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2 4 5v7q0 6 8 10 8-4 8-10V5zM9 12l2 2 4-5"/></symbol><symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6m-5 3h4M8 15c0-2-3-3-3-7a7 7 0 0 1 14 0c0 4-3 5-3 7"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0m-2 5 6 6"/></symbol><symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H5v20h14V7zM14 2v6h5M9 13h6m-6 4h6"/></symbol></svg><header><div class="top"><div class="brand"><svg viewBox="0 0 44 44" width="40" height="40" aria-hidden="true"><rect x="3" y="7" width="26" height="31" rx="7" fill="#7552ee" transform="rotate(-10 16 23)"/><rect x="16" y="5" width="25" height="31" rx="7" fill="#14b5a0" transform="rotate(9 28 20)"/><path d="M16 9h8q5 0 5 6v19l-13-2Z" fill="#4533b4"/><path d="M10 18h10m-10 6h7m5-3 4 4 9-10" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><strong>Same<span>Question</span></strong></div>
+<nav><button id="openPapers"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-upload"/></svg> Import papers</button><button id="openReader"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-reader"/></svg> Reader mode</button><details id="exports"><summary><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-download"/></svg> Export <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-down"/></svg></summary><div class="menu"><button id="save">Review JSON</button><button id="csv">Spreadsheet CSV</button><button id="print">Print / PDF</button></div></details></nav></div></header><div id="report"></div><main><details id="papers"><summary>Import exam papers · PDF and scanned pages</summary>
+<label class="load">Append a saved review <input type=file id="import" accept=".json"></label><p>Choose two PDFs or one bilingual paper with English followed by Tamil for each question. Processing stays on this PC. Use up to 30 pages and 60 MB per paper. Scanned pages use OCR. Check every number, sign and option against the originals.</p>
+<div class="grid"><label>English or bilingual PDF<input id="enpdf" type="file" accept="application/pdf"></label><label>Tamil PDF<input id="tapdf" type="file" accept="application/pdf"></label></div>
+<label><input type="checkbox" id="mixed"> One bilingual paper</label> <label>PDF page range <input id="pages" placeholder="e.g. 78-80 or blank for all"></label> <label><input type="checkbox" id="force"> Force OCR for broken text layers</label> <button id="extract">Read PDF files</button>
+<p role="status" id="pdfstatus"></p>
+<small>Use separate lines for each question and option, for example “1. Question”, “A. First”, “B. Second”. Optional keys use “Key: B”. Question numbers must match.</small>
+<div class="grid"><label>English extracted text<textarea id="enraw" rows="10"></textarea></label><label>Tamil extracted text<textarea id="taraw" rows="10"></textarea></label></div>
+<button id="preview">Check pairing</button> <button id="append" disabled>Append checked pairs</button>
+<p id="pairmsg"></p><label><input type="checkbox" id="proof"> I checked the extracted text and pairing against both originals.</label>
+</details>
+<details id="blind"><summary>Fluent Tamil review · independent reader</summary>
+<p>Open a clean reader view before inspecting any AI findings. Record one judgment per question. This records a reader’s assessment and does not certify fluency.</p>
+<button id="blindstart">Hide keys and findings</button> <label>Start a blinded JSON review <input type="file" id="blindfile" accept=".json"></label> <label>Merge completed assessments <input type="file" id="merge" accept=".json"></label></details>
+<div id="reader" hidden><b>Independent language review</b><p id="readertext"></p><label>Reader initials <input id="initials" maxlength="24"></label> <select id="verdict"><option>Unsure</option><option>Same meaning</option><option>Meaning changed</option><option>Source problem</option><option>OCR problem</option></select>
+<textarea id="readerreason" placeholder="Explain the difference or why the meanings agree" rows="3"></textarea>
+<button id="record">Record and continue</button> <button id="readerexport">Export assessments</button> <button id="exitreader">Return to review</button><p id="readerstatus"></p></div>
+<small id="notice" role="status"></small>
+<div class="layout"><aside><div class="bar"><h2><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-list"/></svg> Questions</h2><button id="add" aria-label="New pair" title="New pair"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-plus"/></svg></button></div>
+<div class="progressline"><span id="progressLabel"></span><span id="percent"></span></div><div class="track"><div id="progress"></div></div>
+<div class="search"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-search"/></svg><input id="search" aria-label="Search questions" placeholder="Search questions"></div>
+<div class="tabs"><button id="all">All</button><button id="flagged">Flagged</button></div>
+<div id="queue"></div><small id="counts"></small></aside>
+<div class="desk">
+<details class="lab" open><summary>Paper overview</summary><div id="risks"></div><small>Counts can overlap. Select a category to visit the next matching question.</small></details>
+<div class="bar heading"><div><small class="eyebrow">BILINGUAL REVIEW</small><div class="title"><h1 id="qtitle">Question 01</h1><span id="badge"></span></div></div>
+<div class="move"><select id="pick" aria-label="Question"></select><button id="prev" aria-label="Previous question"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-left"/></svg></button><button id="next" aria-label="Next question"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-right"/></svg></button></div></div>
+<div class=grid id="cards"></div>
+<section id="result" aria-live="polite"></section>
+<details class="lab"><summary>Investigate this pair</summary>
+<h4>Option alignment</h4><button id="alignChoices">Match choices locally</button><p id="mapping" aria-live="polite"></p>
+<h4>Controlled correction test</h4><label>Proposed Tamil stem<textarea id="candidate" lang="ta"></textarea></label>
+<button id="runTrial">Test correction locally</button><p id="trialResult" aria-live="polite"></p>
+<small>English ↔ Tamil supported choices. The control adds spaces to the first choice. Only passing rule checks go to local AI for a separate meaning review.</small></details>
+<details class="lab"><summary>Teacher-approved terms</summary><p>Stored across papers in this browser. Select a saved term to remove it.</p>
+<div id="terms"></div><input id="sourceTerm" maxlength="80" placeholder="English term" aria-label="English term"><input id="targetTerm" maxlength="100" placeholder="Tamil equivalent" aria-label="Tamil equivalent">
+<label><input type="checkbox" id="approvedTerm"> A teacher approved this pair</label> <button id="remember">Save term</button><p id="termNote"></p></details>
+<details class="lab"><summary>Synthetic error simulator</summary><p>Six practice examples only. Results do not measure exam accuracy or change your paper.</p><button id="simulate">Run simulations</button><p id="simulation"></p></details>
+<section id="meaning" >
+<div class="bar"><b><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-compare"/></svg> Translation review</b><button class="primary" id="localReview"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-star"/></svg> Compare meaning locally</button></div>
+<small>Checks whether the two versions ask the same thing. No answer keys are used.</small>
+<div id="meaningResult" aria-live="polite"></div>
+<details id="cloudPanel"><summary>Optional second opinion · OpenAI</summary>
+<p id="cloudState">Check the local server configuration before requesting a review.</p>
+<p>Only use practice questions you can share. This sends the displayed pair to OpenAI and may incur API charges. Answer keys, notes and other pairs are excluded.</p>
+<pre id="cloudPreview" style="white-space:pre-wrap;overflow-wrap:anywhere;font:inherit"></pre>
+<label><input style="width:auto" type="checkbox" id="consent"> I approve sending this pair to OpenAI and any API charge.</label>
+<button id="cloudReview" disabled>Send this pair for review</button>
+</details></section>
+
+<section style="margin-bottom:16px"><div class=bar><b><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-list"/></svg> Independent answers</b><div><input id="model" list="models" value="qwen3:4b-instruct" style="width:180px" placeholder="Ollama model tag" aria-label="Installed local model"><datalist id="models"><option value="qwen3:4b-instruct"><option value="qwen3.5:4b"></datalist> <button class=primary id="run">Compare three AI answers</button></div></div><label id="singleLabel" hidden><input style="width:auto" type="checkbox" id="singleBest"> This question requires one best answer · run an additional check</label><div id="answers" aria-live="polite"></div><small id="status"></small></section>
+<section id="fixes"></section><section><div class=bar><b><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-check"/></svg> Reviewer decision</b><select id="decision"><option>Pending</option><option>Confirm issue</option><option>Dismiss flag</option><option>Needs second reader</option></select></div>
+<textarea id="reason" rows=2 placeholder="Record your reason or proposed correction" aria-label="Review notes"></textarea></section>
+<footer>Draft examples await fluent Tamil review. Checks run as you type. Export before closing to keep your edits. AI requires a local Ollama model. Use practice questions only.</footer></div></div></main>
+<script src="solver.js"></script><script src="examples.js"></script><script src="audit.js"></script>
+<script>
+function inspectPair(q){
+ const report=audit(q),r=localCheck(q)||q.ai
+ report.issues.push(...fairness(q))
+ for(const msg of tamilWarnings(q))report.issues.push({level:'Review',msg})
+ const add=(level,msg)=>report.issues.push({level,msg})
+ for(const [provider,v] of Object.entries(q.meaning||{})){
+ if(v.verdict!=='equivalent')add(v.verdict==='changed'?'High':'Review',provider+' meaning check · '+v.reason)
+ }
+ const pivot=q.ai?.raw?.[0]?.pivot
+ if(pivot?.error)add('Review',pivot.error)
+ else if(pivot){
+ if(pivot.disagrees)add('Review','Direct Tamil and back-translated answers disagree. Check both wordings.')
+ for(const msg of pivot.flags)add('Review','Back-translation · '+msg)
+ }
+ if(!localCheck(q)&&q.ai?.english)report.issues.push({level:'Review',msg:'AI-only result. Verify both languages independently before sign-off.'})
+ if(r?.english){
+ if(r.status.startsWith('Uncertain'))add('Review',r.status)
+ for(const [name,list,k] of [['English',r.english,q.key],['Tamil',r.tamil,q.tkey]]){
+ const expected=list.map(v=>v[0]).join('')
+ if(!expected)add('Review',name+' · no supported choices')
+ else if(k&&[...k].sort().join('')!==expected)add('Review',name+' · supplied key '+k+' differs from supported choices '+expected)
+ }
+ if(r.status.startsWith('Answer set changed'))add('Critical','Supported choices differ after alignment')
+ }else if(r?.status)add('Review',r.status)
+ return report
+}
+function suggestions(q){
+ const items=[]
+ const offer=(field,value,why)=>items.push({field,value,why})
+ for(const [src,wrong,right] of [['mass','எடையின்','நிறையின்'],['weight','நிறையின்','எடையின்'],['exothermic','வெப்பம் கொள்','வெப்பம் உமிழ்'],['endothermic','வெப்பம் உமிழ்','வெப்பம் கொள்']]){
+ if(new RegExp('\\b'+src+'\\b','i').test(q.en)&&q.ta.includes(wrong))offer('ta',q.ta.replace(wrong,right),'Check '+src+' · '+wrong+' → '+right)
+ }
+ if(((/\bnot even\b/i.test(q.en)&&q.ta.includes('இரட்டைப்படை'))||(/\bnot odd\b/i.test(q.en)&&q.ta.includes('ஒற்றைப்படை')))&&/^எது (இரட்டைப்படை|ஒற்றைப்படை) எண்\?$/.test(q.ta))offer('ta',q.ta.replace('எண்?','எண் அல்ல?'),'Restore the negative wording')
+ if(/^all are prime except[.?]?$/i.test(q.en)&&q.ta==='பகா எண்களைத் தேர்ந்தெடுக்கவும்')offer('ta','எது பகா எண் அல்ல?','Restore the exception wording')
+ if(q.a.some(x=>/^cheetah$/i.test(x))&&q.b.includes('சீதா'))offer('b',q.b.map(v=>v==='சீதா'?'சிறுத்தை':v),'Check the animal name · சீதா → சிறுத்தை')
+ const src=q.en.match(/half-life is (\d+) days?/i),dst=q.ta.match(/அரை ஆயுள் (\d+) நாட்கள்/)
+ if(src&&dst&&src[1]!==dst[1])offer('ta',q.ta.replace(dst[0],'அரை ஆயுள் '+src[1]+' நாட்கள்'),'Restore the source half-life')
+ const speed=q.en.match(/^convert (\d+) (m\/s|km\/h) to/i),ta=q.ta.match(/^(\d+) (m\/s|km\/h) வேகத்தை/)
+ if(speed&&ta&&speed[1]===ta[1]&&speed[2]!==ta[2])offer('ta',q.ta.replace(ta[2],speed[2]),'Restore the source speed unit')
+ for(const i of audit(q).issues){
+ const key=i.msg.match(/^Expected Tamil key ([A-Z]+),/)
+ if(key)offer('tkey',key[1],'Align the Tamil answer key with the source')
+ const refs=i.msg.match(/should refer to ([A-Z]) and ([A-Z])/)
+ if(refs&&q.b.filter(x=>x.includes('இரண்டும்')).length===1)offer('b',q.b.map(x=>x.includes('இரண்டும்')?refs[1]+' மற்றும் '+refs[2]+' இரண்டும்':x),'Update option references after reordering')
+ }
+ return items
+}
+function snapshot(q){
+ return {singleBest:q.singleBest===true,paperNumber:q.paperNumber,readers:structuredClone(q.readers||[]),en:q.en,ta:q.ta,a:[...q.a],b:[...q.b],key:q.key,tkey:q.tkey,decision:q.decision||'Pending',reason:q.reason||''}
+}
+function readPairs(input){
+ if(!Array.isArray(input)||!input.length||input.length>500)throw Error('Choose a JSON array of 1–500 pairs.')
+ return input.map(entry=>{
+ const q=entry?.question||entry
+ if(!q||!['en','ta','key','tkey'].every(f=>typeof q[f]==='string'&&q[f].length<=5000)||!['a','b'].every(f=>Array.isArray(q[f])&&q[f].length<=26&&q[f].every(t=>typeof t==='string'&&t.length<=2000)))throw Error('Invalid pair. Check question fields and options.')
+ const item=snapshot(q)
+ if((item.paperNumber!==undefined&&!Number.isInteger(item.paperNumber))||!Array.isArray(item.readers)||item.readers.some(v=>!v||!['name','reason','verdict','time'].every(k=>typeof v[k]==='string')))throw Error('Invalid reader information.')
+ if(typeof item.reason!=='string'||!['Pending','Confirm issue','Dismiss flag','Needs second reader'].includes(item.decision))throw Error('Invalid reviewer fields.')
+ return item
+ })
+}
+function csvReview(rows){
+ const quote=v=>'"'+String(v??'').replace(/^[\s]*[=+@-]/,m=>"'"+m).replace(/"/g,'""')+'"'
+ return '\ufeff'+[['ID','English','Tamil','English options','Tamil options','English key','Tamil key','Tamil best choice','Finding','Flags','Decision','Reason'],...rows.map(q=>[q.id,q.en,q.ta,q.a.join('\n'),q.b.join('\n'),q.key,q.tkey,q.ai?.raw?.[0]?.pivot?.best||'',(localCheck(q)||q.ai)?.status,inspectPair(q).issues.map(i=>i.msg).join(' | '),q.decision||'Pending',q.reason])].map(r=>r.map(quote).join(',')).join('\r\n')
+}
+if(typeof module!=='undefined')Object.assign(module.exports,{suggestions,inspectPair,readPairs,csvReview})
+
+const el=id=>document.getElementById(id),rows=structuredClone(examples)
+rows.forEach(q=>q.original=snapshot(q))
+let current=0
+for(const [lang,stem,opt,k] of [['English · Source','en','a','key'],['தமிழ் · Translation','ta','b','tkey']]){
+ const en=stem==='en'
+ el('cards').innerHTML+='<article class="'+(en?'source':'translation')+'"><div class="langhead"><span class="monogram">'+(en?'EN':'அ')+'</span><h3>'+(en?'English':'தமிழ்')+'</h3><span class="meta">'+(en?'Source':'Translation')+'</span></div><div class="sheet"><label>Question<textarea lang="'+(en?'en':'ta')+'" rows=2 id="'+stem+'"></textarea></label><div class="bar optionhead"><label for="'+opt+'">Answer choices</label><button class="edit" id="edit'+opt+'"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-edit"/></svg> Edit choices</button></div><div class="optionlist" id="list'+opt+'"></div><label id="editor'+opt+'" hidden>One choice per line, starting at A<textarea rows=4 id="'+opt+'"></textarea></label><div class="keyline"><label><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-key"/></svg> Answer key <input maxlength=26 id="'+k+'" placeholder="—"></label><small>Multiple answers allowed</small></div></div></article>'
+
+}
+function answerView(){
+ const q=rows[current],box=el('answers')
+ el('singleLabel').hidden=q.a.length!==4||q.b.length!==4
+ el('singleBest').checked=!!q.singleBest
+ el('singleBest').disabled=!!q.busy;el('model').disabled=!!q.busy
+ box.replaceChildren()
+ const add=t=>{const p=document.createElement('p');p.textContent=t;box.append(p)}
+ const math=localCheck(q)
+ const r=math||q.ai
+ if(!math&&q.ai)add('AI answers need independent language review. Agreement alone cannot verify a translation.')
+ if(q.ai)add('Direct solver · '+q.ai.model)
+ if(!r)add('Run a cross-check for an independent answer review.')
+ else{
+ add((math?'Local rules · ':'AI · ')+r.status)
+ if(r.english)add('English: '+(r.english.join(', ')||'None supported')+'  /  Tamil: '+(r.tamil.join(', ')||'None supported'))
+ if(q.ai?.method==='calculation')add(q.ai.conflict?'AI disagreed or was uncertain. Local rules take priority.':'AI agreed with the calculation.')
+ if(q.ai?.method==='cross-checked')add('Direct solvers agreed after the option-order check. Verify the translation separately.')
+ if(q.ai?.method==='two passes')add('Both option orders agreed. Verify with a fluent reader.')
+ }
+ const first=q.ai?.raw?.[0],pivot=first?.pivot
+ if(pivot){
+ const choices=states=>states.includes('ambiguous')?'Uncertain':states.flatMap((x,i)=>x==='supported'?[letters[i]]:[]).join(', ')||'None'
+ add('Model answers in the original option order for each language')
+ add('English · '+choices(first.left)+'   /   Tamil · '+choices(first.right)+'   /   Tamil → English · '+(pivot.error?'Unavailable':choices(pivot.states)))
+ if(pivot.translationModel)add('Translation solver · '+pivot.translationModel)
+ if(pivot.best)add('Single best answer via Tamil → English ('+(pivot.bestModel||q.ai.model)+') · '+(pivot.best==='?'?'Unresolved':pivot.best+' · '+q.b[letters.indexOf(pivot.best)]))
+ if(!pivot.error){
+ const panel=document.createElement('details')
+ const title=document.createElement('summary')
+ title.textContent='Inspect IndicTrans2 wording · Tamil → English'
+ panel.append(title)
+ pivot.texts.forEach((t,i)=>{const node=document.createElement('p');node.textContent=(i?letters[i-1]+'. ':'')+t;panel.append(node)})
+ panel.open=pivot.disagrees||pivot.flags.length>0;box.append(panel)
+ }
+ }
+ el('status').textContent=q.message||(location.protocol==='file:'?'For AI, run node server.js in the app folder and open http://127.0.0.1:4325':'Enter an installed local model tag. Keys are withheld.')
+ el('run').disabled=location.protocol==='file:'||!!q.busy
+}
+el('model').onchange=()=>{
+ const q=rows[current]
+ if(q.ai&&q.ai.model!==el('model').value.trim()){
+ delete q.ai;q.message='Model changed. Run the check again.';q.decision=el('decision').value='Pending';render()
+ }
+}
+el('singleBest').onchange=()=>{
+ const q=rows[current];q.singleBest=el('singleBest').checked
+ delete q.ai;delete q.message;delete q.experiment;delete q.candidate;delete q.mapMessage;delete q.alignment;q.rev=(q.rev||0)+1
+ q.decision=el('decision').value='Pending';render()
+}
+el('run').onclick=async()=>{
+ const q=rows[current],{en,ta,a,b}=q,model=el('model').value.trim(),rev=q.rev
+ if(incompletePair(q)){q.message='Check the flagged text before running the model.';return answerView()}
+ if(!model){q.message='Enter the installed model name first.';return answerView()}
+ q.busy=true;q.message='Checking three answer paths…';delete q.ai;answerView()
+ try{
+ const report=await reviewedSolve({en,ta,a,b,model},async payload=>{
+ if(q.rev!==rev)throw Error('Question changed')
+ if(q===rows[current])el('status').textContent=payload.model!==model?'Checking with the second model…':payload.a===a?'Checking English, Tamil and the IndicTrans2 translation…':'Checking again with rotated options…'
+ const res=await fetch('/solve',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...payload,singleBest:q.singleBest===true&&b.length===4&&a.length===4,withTranslation:payload.a===a&&payload.model===model})})
+ if(!res.ok)throw Error(await res.text())
+ return res.json()
+ })
+ const pivot=report.raw[0]?.pivot
+ if(pivot&&!localCheck(q)&&(pivot.error||pivot.disagrees||pivot.flags?.length))report.status='Manual review · translation check unresolved'
+ if(q.rev===rev){q.ai=report;q.message=model+' · '+report.raw.length+' pass(es) · keys withheld';q.decision='Pending';if(rows[current]===q)el('decision').value='Pending'}
+ }catch(e){if(q.rev===rev)q.message=e.message}
+ finally{q.busy=false;render()}
+}
+function render(){
+ meaningView()
+ answerView()
+ updateCorrections(rows[current])
+ const r=inspectPair(rows[current]),box=el('result')
+ box.replaceChildren()
+ function line(tag,msg,cls=''){const p=document.createElement(tag);p.textContent=msg;p.className=cls;box.append(p)}
+ line('b',r.issues.length?'Review findings · '+r.issues.length:'No rule flags · verify meaning manually')
+ const severity={Critical:'critical',High:'high',Review:'review',Uncertain:'uncertain'}
+ r.issues.forEach(i=>line('p',i.level+' · '+i.msg,'issue '+(severity[i.level]||'review')))
+ r.notes.forEach(n=>line('p',n))
+ for(const v of rows[current].readers||[])line('p','Reader '+v.name+' · '+v.verdict+' · '+v.reason)
+ if(new Set((rows[current].readers||[]).map(v=>v.verdict)).size>1)line('p','Reader disagreement · reconcile before sign-off','issue')
+ labView()
+ drawDesk(r)
+}
+const fields=['en','ta','a','b','key','tkey','decision','reason']
+function show(i){
+ editing.clear()
+ clearConsent()
+ current=i
+ el('pick').replaceChildren(...rows.map((q,j)=>new Option('Question '+q.id+(q.paperNumber?' · Paper '+q.paperNumber:''),j)))
+ el('pick').value=i
+ for(const f of fields){const v=rows[i][f];el(f).value=Array.isArray(v)?v.join('\n'):v||(f==='decision'?'Pending':'')}
+ render()
+}
+for(const f of fields)el(f).oninput=()=>{
+ const v=el(f).value,q=rows[current]
+ if(!q.original)q.original=snapshot(q)
+ q[f]=['a','b'].includes(f)?v.split('\n'):f.endsWith('key')?v.toUpperCase().replace(/[, ]/g,''):v
+ if(q.undo?.field===f&&JSON.stringify(q[f])!==JSON.stringify(q.undo.applied))delete q.undo
+ if(!['decision','reason'].includes(f)){if(!['key','tkey'].includes(f)){q.readers=[];delete q.meaning;delete q.meaningError;clearConsent();if(q.a.length!==4||q.b.length!==4)q.singleBest=false;}delete q.ai;delete q.message;delete q.experiment;delete q.candidate;delete q.mapMessage;delete q.alignment;q.rev=(q.rev||0)+1;el('decision').value=q.decision='Pending'}
+ render()
+}
+el('pick').onchange=e=>show(+e.target.value)
+el('add').onclick=()=>{flaggedOnly=false;el('search').value='';rows.push({id:rows.length+1,en:'',ta:'',a:[],b:[],key:'',tkey:''});show(rows.length-1)}
+function download(name,data,type){
+ const link=document.createElement('a')
+ link.href=URL.createObjectURL(new Blob([data],{type}))
+ link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000)
+}
+function updateCorrections(q){
+ const pane=el('fixes')
+ pane.replaceChildren()
+ const text=(tag,msg)=>{const n=document.createElement(tag);n.textContent=msg;pane.append(n);return n}
+ const items=suggestions(q)
+ text('b','Suggested corrections · fluent review required')
+ if(!items.length)text('p','No targeted suggestion. You can edit either question above.')
+ for(const item of items){
+ const next={...q,[item.field]:item.value,ai:null}
+ const old=localCheck(q),after=localCheck(next)
+ text('p',item.why)
+ text('p','Current · '+[q[item.field]].flat().join(' / '))
+ text('p','Proposed · '+[item.value].flat().join(' / '))
+ if(old&&after)text('small','Before · '+old.status+'   /   After · '+after.status)
+ const btn=text('button','Use draft')
+ btn.onclick=()=>{
+ q.undo={field:item.field,old:q[item.field],applied:item.value}
+ el(item.field).value=Array.isArray(item.value)?item.value.join('\n'):item.value
+ el(item.field).oninput()
+ }
+ }
+ if(q.undo)text('button','Undo last draft').onclick=()=>{
+ q[q.undo.field]=q.undo.old;q.decision='Pending';delete q.undo;delete q.meaning;delete q.meaningError;clearConsent();q.readers=[];delete q.ai;delete q.message;delete q.experiment;delete q.candidate;delete q.mapMessage;delete q.alignment;q.rev=(q.rev||0)+1;show(current)
+ }
+ if(q.original){
+ const changes=['en','ta','a','b','key','tkey'].filter(k=>JSON.stringify(q.original[k])!==JSON.stringify(q[k]))
+ if(changes.length){
+ text('h3','Changes from original')
+ for(const k of changes)text('p',({en:'English',ta:'Tamil',a:'English options',b:'Tamil options',key:'English key',tkey:'Tamil key'})[k]+' · '+[q.original[k]].flat().join(' / ')+' → '+[q[k]].flat().join(' / '))
+ }
+ }
+}
+el('save').onclick=()=>download('SameQuestion-review.json',JSON.stringify(rows.map(q=>({experiment:q.experiment,alignment:q.alignment,original:q.original||null,question:snapshot(q),meaning:q.meaning,ai:q.ai,check:localCheck(q),...inspectPair(q)})),null,2),'application/json')
+el('csv').onclick=()=>download('SameQuestion-review.csv',csvReview(rows),'text/csv;charset=utf-8')
+el('import').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return
+ try{
+ if(f.size>10000000)throw Error('File exceeds 10 MB.')
+ const input=JSON.parse(await f.text()),items=readPairs(input),originals=readPairs(input.map((v,i)=>v.original||items[i]))
+ if(rows.length+items.length>1000)throw Error('Maximum 1,000 pairs per session.')
+ const start=rows.length
+ items.forEach((item,i)=>rows.push({...item,id:rows.length+1,original:originals[i]}))
+ show(start);el('notice').textContent=items.length+' pairs appended. AI results must be rerun.'
+ }catch(err){el('notice').textContent='Import failed. '+err.message}
+ e.target.value=''
+}
+el('print').onclick=()=>{
+ const area=el('report');area.replaceChildren()
+ for(const q of rows){
+ const section=document.createElement('section')
+ for(const value of ['Question '+q.id+' · '+(q.decision||'Pending'),q.en,q.a.map((x,i)=>letters[i]+'. '+x).join('   '),q.ta,q.b.map((x,i)=>letters[i]+'. '+x).join('   '),'Keys · '+q.key+' / '+q.tkey,q.ai?.raw?.[0]?.pivot?.best?'Single best choice · '+q.ai.raw[0].pivot.best:'',(localCheck(q)||q.ai)?.status,...inspectPair(q).issues.map(i=>i.level+' · '+i.msg),q.reason]){
+ if(value){const p=document.createElement('p');p.textContent=value;section.append(p)}
+ }
+ area.append(section)
+ }
+ window.print()
+}
+
+function splitBilingual(text){
+ const en=[],ta=[]
+ let number='',tamil=false
+ for(const line of text.replace(/[\u200b\u200c\ufeff]/g,'').split('\n')){
+ const s=line.trim();if(!s||/^\d{1,3}$/.test(s)||/CCSEIVGT\/|Turn over/i.test(s))continue
+ const id=s.match(/^(\d{1,4})[.)]\s+/)
+ if(id){number=id[1];tamil=false}
+ if(!number)continue
+ const chars=(s.match(/[\u0b80-\u0bff]/g)||[]).length
+ if(!tamil&&chars>=5){
+ tamil=true;ta.push(number+'. '+s)
+ }else (tamil?ta:en).push(s)
+ }
+ if(!en.length||!ta.length)throw Error('Could not separate the two languages. Paste each version into its own box.')
+ return [en.join('\n'),ta.join('\n')]
+}
+function tamilWarnings(q){
+ const issues=[]
+ const incomplete=incompletePair(q)
+ if(incomplete)issues.push(incomplete)
+ if(!/[\u0b80-\u0bff]/.test(q.ta))issues.push('No Tamil script detected in the question.')
+ if(/[�□]|[\uE000-\uF8FF]/.test([q.ta,...q.b].join(' ')))issues.push('Possible missing characters. Compare the scan with the original.')
+ if(/[௦-௯]/.test([q.ta,...q.b].join(' ')))issues.push('Tamil numerals detected. Verify each value against the source.')
+ if(q.ta.length>10&&q.en.length>10&&(q.ta.length<q.en.length*.32||q.ta.length>q.en.length*3.5))issues.push('Large length difference. Look for dropped or repeated lines.')
+ return issues
+}
+
+function parseExam(raw){
+ const items=new Map()
+ let current=null,field='stem'
+ const lines=raw.normalize().replace(/[ \t]+(\([A-H]\)|[A-H]\))(?=\s)/g,'\n$1').replace(/[\u200b\u200c\ufeff]/g,'').replace(/\r/g,'').split('\n')
+ for(let line of lines){
+ line=line.trim()
+ if(!line||/^page\s+\d+(?:\s+of\s+\d+)?$/i.test(line))continue
+ const number=line.match(/^(?:Q(?:uestion)?\s*)?\(?(\d{1,4})[.):]\s*(?!\d)(.+)$/i)||line.match(/^(\d{1,4})[.)]\s+(.+)$/)
+ const opt=line.match(/^\(?([A-Ha-h])[.):]\s*(.+)$/)
+ const key=line.match(/^(?:key|answer|விடை)\s*[:.-]\s*([A-Ha-h, ]+)$/i)
+ if(number){
+ const id=Number(number[1]);if(items.has(id))throw Error('Repeated question '+id)
+ current={id,stem:number[2].trim(),options:[],key:''};items.set(id,current);field='stem'
+ }else if(!current){throw Error('Remove headers before the first question or add its number.')}
+ else if(key){current.key=key[1].toUpperCase().replace(/[, ]/g,'');field='key'}
+ else if(opt){
+ if(opt[1].toUpperCase()!==letters[current.options.length])throw Error('Check option order at question '+current.id)
+ current.options.push(opt[2].trim());field='option'
+ }else if(field==='stem')current.stem+=' '+line
+ else if(field==='option')current.options[current.options.length-1]+=' '+line
+ else throw Error('Unexpected text after key at question '+current.id)
+ }
+ if(items.size===0||items.size>500)throw Error('Enter 1–500 numbered questions.')
+ for(const q of items.values())if(q.options.length<2||!q.stem||q.options.some(v=>!v)||[...q.key].some(k=>letters.indexOf(k)>=q.options.length))throw Error('Check stem, choices and key at question '+q.id)
+ return items
+}
+function pairExam(en,ta){
+ const a=parseExam(en),b=parseExam(ta)
+ if(a.size!==b.size)throw Error('Question counts differ. Check for missing numbers.')
+ return [...a].map(([n,q])=>{
+ const t=b.get(n)
+ if(!t)throw Error('Missing Tamil question '+n)
+ if(q.options.length!==t.options.length)throw Error('Different option counts at question '+n)
+ return {paperNumber:n,en:q.stem,ta:t.stem,a:q.options,b:t.options,key:q.key,tkey:t.key}
+ })
+}
+function resetProof(){el('append').disabled=true;el('proof').checked=false;el('pairmsg').textContent=''}
+for(const id of ['enraw','taraw','enpdf','tapdf','force','pages','mixed'])el(id).oninput=resetProof
+el('extract').onclick=async()=>{
+ resetProof()
+ const btn=el('extract'),status=el('pdfstatus')
+ if(location.protocol==='file:'){status.textContent='Start the local server to read PDFs.';return}
+ const mixed=el('mixed').checked,files=[el('enpdf').files[0]];if(!mixed)files.push(el('tapdf').files[0])
+ if(files.some(f=>!f||f.size>60000000)){status.textContent='Choose the required PDF files, each under 60 MB.';return}
+ btn.disabled=true
+ const out=[],notes=[]
+ try{
+ for(const [i,lang] of (mixed?['tam']:['eng','tam']).entries()){
+ status.textContent='Reading '+(mixed?'bilingual':i?'Tamil':'English')+' pages…'
+ const res=await fetch('/pdf',{method:'POST',headers:{'Content-Type':'application/pdf','X-Pages':el('pages').value.trim(),'X-Language':lang,'X-OCR':el('force').checked?'yes':'no'},body:files[i]})
+ if(!res.ok)throw Error(await res.text())
+ const {pages}=await res.json()
+ out.push(pages.map(p=>p.text).join('\n'))
+ notes.push(lang+' · '+pages.map(p=>p.page+' '+p.method+(p.text?'':' EMPTY')).join(', '))
+ }
+ if(mixed)out.splice(0,1,...splitBilingual(out[0]))
+ el('enraw').value=out[0];el('taraw').value=out[1];status.textContent=notes.join(' / ')+' · Check both transcripts before appending.'
+ }catch(e){status.textContent='Could not read both papers. '+e.message}
+ finally{btn.disabled=false}
+}
+function drafts(){return pairExam(el('enraw').value,el('taraw').value)}
+el('preview').onclick=()=>{
+ resetProof()
+ try{
+ const pairs=drafts()
+ el('pairmsg').textContent=pairs.length+' pairs by question number · '+pairs.map(p=>p.paperNumber+' ('+p.a.length+' choices)').join(', ')
+ el('append').disabled=false
+ }catch(e){el('pairmsg').textContent=e.message}
+}
+el('append').onclick=()=>{
+ if(!el('proof').checked){el('pairmsg').textContent='Check the transcripts and tick the confirmation first.';return}
+ const list=drafts(),start=rows.length
+ if(start+list.length>1000){el('pairmsg').textContent='Session limit is 1,000 pairs.';return}
+ for(const item of list)rows.push({...item,id:rows.length+1,original:snapshot(item)})
+ resetProof();el('papers').open=false;show(start)
+ el('notice').textContent=list.length+' pairs appended. Blank keys need human entry.'
+}
+function readerShow(){
+ const q=rows[current]
+ el('readertext').textContent=['Item '+(current+1)+' of '+rows.length+' · Question '+(q.paperNumber||q.id),q.en,...q.a.map((x,i)=>letters[i]+'. '+x),'',q.ta,...q.b.map((x,i)=>letters[i]+'. '+x)].join('\n')
+ el('readerreason').value='';el('verdict').value='Unsure'
+}
+el('blindstart').onclick=()=>{
+ document.body.classList.add('blind');el('reader').hidden=false;el('readerstatus').textContent='';readerShow()
+}
+el('blindfile').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return
+ try{
+ if(f.size>10000000)throw Error('Maximum file size is 10 MB.')
+ const items=readPairs(JSON.parse(await f.text()))
+ const first=rows.length
+ if(first+items.length>1000)throw Error('Start a new session to load this set.')
+ items.forEach(q=>rows.push({...q,id:rows.length+1,original:snapshot(q)}))
+ current=first;el('blindstart').onclick()
+ }catch(err){el('notice').textContent=err.message}
+ e.target.value=''
+}
+el('merge').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return
+ try{
+ if(file.size>10000000)throw Error('Maximum file size is 10 MB.')
+ const incoming=readPairs(JSON.parse(await file.text()))
+ const changes=[]
+ for(const q of incoming){
+ const hits=rows.filter(v=>v.en===q.en&&v.ta===q.ta&&JSON.stringify([v.a,v.b])===JSON.stringify([q.a,q.b])&&v.paperNumber===q.paperNumber)
+ if(hits.length!==1||!q.readers.length)throw Error('Load the original set once. Each assessment needs exactly one unchanged question.')
+ const row=hits[0]
+ for(const r of q.readers){
+ if(!r.name.trim()||!r.reason.trim()||!['Same meaning','Meaning changed','Source problem','OCR problem','Unsure'].includes(r.verdict))throw Error('Incomplete reader record.')
+ if([...(row.readers||[]),...changes.filter(v=>v.row===row).map(v=>v.r)].some(v=>v.name.toLowerCase()===r.name.toLowerCase()))continue
+ changes.push({row,r})
+ }
+ }
+ for(const {row,r} of changes){row.readers??=[];row.readers.push(r)}
+ el('notice').textContent=changes.length+' reader assessments added. Duplicate initials skipped.';render()
+ }catch(err){el('notice').textContent=err.message}
+ e.target.value=''
+}
+el('record').onclick=()=>{
+ const name=el('initials').value.trim(),reason=el('readerreason').value.trim(),q=rows[current],status=el('readerstatus')
+ if(!name||!reason){status.textContent='Enter initials and a reason.';return}
+ q.readers??=[]
+ if(q.readers.some(v=>v.name.toLowerCase()===name.toLowerCase())){status.textContent='This reader already assessed this version.';return}
+ q.readers.push({name,reason,verdict:el('verdict').value,time:new Date().toISOString()})
+ status.textContent='Assessment recorded. Export JSON to keep it.'
+ if(current<rows.length-1){current++;readerShow()}else status.textContent+=' End of list.'
+}
+el('readerexport').onclick=()=>{
+ const results=rows.filter(q=>q.readers?.length).map(q=>({...snapshot(q),key:'',tkey:'',decision:'Pending',reason:''}))
+ if(!results.length){el('readerstatus').textContent='No assessment recorded yet.';return}
+ download('Tamil-reader-assessments.json',JSON.stringify(results,null,2),'application/json')
+}
+el('exitreader').onclick=()=>{document.body.classList.remove('blind');el('reader').hidden=true;show(current)}
+
+let cloudEnabled=false,approvedPair=''
+function meaningInput(q){
+ return {en:q.en,ta:q.ta,a:q.a,b:q.b}
+}
+function clearConsent(){
+ approvedPair=''
+ el('consent').checked=false
+ el('cloudReview').disabled=true
+}
+function meaningView(){
+ const q=rows[current],result=el('meaningResult')
+ result.replaceChildren()
+ function line(text,tag='p'){const node=document.createElement(tag);node.textContent=text;result.append(node)}
+ const payload=JSON.stringify(meaningInput(q),null,2)
+ el('cloudPreview').textContent=payload
+ if(approvedPair!==payload)clearConsent()
+ const invalid=!q.en.trim()||!q.ta.trim()||[q.a,q.b].some(l=>l.length<2||l.some(t=>!t.trim()))||payload.length>12000
+ el('localReview').disabled=!!q.comparing||invalid||location.protocol==='file:'
+ el('consent').disabled=!cloudEnabled||!!q.comparing||invalid
+ el('cloudReview').disabled=el('consent').disabled||!el('consent').checked||approvedPair!==payload
+ if(q.comparing)line('Reviewing this pair…')
+ if(q.meaningError)line(q.meaningError)
+ for(const mode of ['local','cloud']){
+ const v=q.meaning?.[mode];if(!v)continue
+ line((mode==='local'?'Local':'OpenAI')+' · '+v.model+' · '+({changed:'Possible meaning change',uncertain:'Needs a reader',equivalent:'No change detected by model'})[v.verdict],'b')
+ if(v.english)line('English “'+v.english+'”  /  Tamil “'+v.tamil+'”')
+ line(v.reason)
+ if(v.draft&&v.draft.length<=Math.max(60,v.tamil.length*2)&&!/[a-z]{4}/i.test(v.draft))line('Proposed replacement for the Tamil phrase · '+v.draft+' · verify before editing')
+ if(v.verdict==='changed'&&audit(q).notes.some(n=>n.includes('Equivalent quantities')))line('Quantities convert correctly. Check whether the new wording reveals the answer.','small')
+ if(v.back)line('Machine translation of Tamil · '+v.back[0],'small')
+ }
+ if(q.meaning?.local&&q.meaning?.cloud&&q.meaning.local.verdict!==q.meaning.cloud.verdict)line('The reviewers disagree. Request a fluent second reader.')
+}
+async function requestMeaning(mode){
+ const q=rows[current],payload=meaningInput(q),rev=q.rev
+ if(q.comparing)return
+ if(mode==='cloud'&&(!cloudEnabled||!el('consent').checked||approvedPair!==JSON.stringify(payload,null,2)))return
+ clearConsent();q.comparing=true;delete q.meaningError;meaningView()
+ try{
+ const r=await fetch('/review-'+mode,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...payload,approve:mode==='cloud'})})
+ if(!r.ok)throw Error('Review failed')
+ const result=await r.json()
+ if(q.rev===rev){
+ q.meaning??={};q.meaning[mode]=result
+ q.decision='Pending';if(rows[current]===q)el('decision').value='Pending'
+ }
+ }catch{if(q.rev===rev)q.meaningError='Review unavailable. Check the server or model. No automatic retry.'}
+ finally{q.comparing=false;render()}
+}
+el('localReview').onclick=()=>requestMeaning('local')
+el('cloudReview').onclick=()=>requestMeaning('cloud')
+el('consent').onchange=()=>{approvedPair=el('consent').checked?JSON.stringify(meaningInput(rows[current]),null,2):'';meaningView()}
+el('cloudPanel').ontoggle=async()=>{
+ clearConsent();cloudEnabled=false;meaningView()
+ if(!el('cloudPanel').open)return
+ try{
+ const r=await fetch('/review-config',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'})
+ if(!r.ok)throw Error()
+ const cfg=await r.json()
+ cloudEnabled=cfg.enabled===true
+ el('cloudState').textContent=cloudEnabled?'OpenAI · '+cfg.model+' · check the text below.':'Disabled. The local server needs OPENAI_API_KEY. Do not enter credentials here.'
+ }catch{el('cloudState').textContent='Start the local server to check cloud availability.'}
+ meaningView()
+}
+
+const editing=new Set()
+let flaggedOnly=false
+const num=n=>String(n).padStart(2,'0')
+function stepQuestion(direction){
+ for(let i=current+direction;i>=0&&i<rows.length;i+=direction){
+ const v=rows[i],query=(el('search').value||'').trim().toLowerCase()
+ if(flaggedOnly&&!inspectPair(v).issues.length)continue
+ if(query&&![v.en,v.ta,'question '+v.id,num(v.id)].join(' ').toLowerCase().includes(query))continue
+ return i
+ }
+ return -1
+}
+function jump(i){
+ if(i<0||i>=rows.length)return
+ show(i)
+ if(typeof window!=='undefined')window.scrollTo({top:0,behavior:'instant'})
+}
+function drawDesk(r){
+ const q=rows[current]
+ el('qtitle').textContent='Question '+num(q.id)
+ const badge=el('badge')
+ badge.className=r.issues.length?'bad':'good'
+ badge.innerHTML=r.issues.length?'<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-flag"/></svg> Flagged':'<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-check"/></svg> No flags'
+ el('prev').disabled=stepQuestion(-1)<0;el('next').disabled=stepQuestion(1)<0
+ const total=rows.length,done=rows.filter(v=>v.decision&&v.decision!=='Pending').length
+ const percent=Math.round(100*done/total)
+ el('progressLabel').textContent=done+' of '+total+' reviewed'
+ el('percent').textContent=percent+'%'
+ el('progress').style && (el('progress').style.width=percent+'%')
+ const queue=el('queue'),scroll=queue.scrollTop,sideScroll=queue.scrollLeft
+ queue.replaceChildren()
+ const query=(el('search').value||'').trim().toLowerCase()
+ let flags=0,shown=0,active
+ rows.forEach((v,i)=>{
+ const flagged=(i===current?r:inspectPair(v)).issues.length>0
+ if(flagged)flags++
+ if((flaggedOnly&&!flagged)||query&&![v.en,v.ta,'question '+v.id,num(v.id)].join(' ').toLowerCase().includes(query))return
+ shown++
+ const btn=document.createElement('button')
+ btn.className='row'+(i===current?' active':'')
+ btn.onclick=()=>jump(i)
+ btn.title=v.en||v.ta||'New question'
+ const n=document.createElement('span'),name=document.createElement('span'),state=document.createElement('span')
+ n.textContent=num(v.id);name.textContent=btn.title
+ const reviewed=v.decision&&v.decision!=='Pending'
+ state.innerHTML=reviewed?'<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-check"/></svg> ':flagged?'<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-flag"/></svg> ':''
+ state.className=reviewed?'reviewed':flagged?'flag':'blank'
+ state.title=reviewed?v.decision:flagged?'Flagged':'No flags'
+ btn.append(n,name,state);queue.append(btn)
+ if(i===current){active=btn;btn.setAttribute?.('aria-current','true')}
+ })
+ if(!shown){const p=document.createElement('p');p.textContent='No matching questions';queue.append(p)}
+ queue.scrollTop=scroll;queue.scrollLeft=sideScroll
+ if(active&&queue.clientHeight&&document.activeElement!==el('search')){
+ const top=active.offsetTop,bottom=top+active.offsetHeight
+ if(queue.scrollWidth>queue.clientWidth){
+ if(active.offsetLeft<sideScroll)queue.scrollLeft=active.offsetLeft
+ else if(active.offsetLeft+active.offsetWidth>sideScroll+queue.clientWidth)queue.scrollLeft=active.offsetLeft+active.offsetWidth-queue.clientWidth
+ }
+ if(top<scroll)queue.scrollTop=top
+ else if(bottom>scroll+queue.clientHeight)queue.scrollTop=bottom-queue.clientHeight
+ }
+ el('all').textContent='All '+total;el('flagged').textContent='Flagged '+flags
+ el('all').className=flaggedOnly?'':'selected';el('flagged').className=flaggedOnly?'selected':''
+ el('counts').textContent=flags+' flagged · '+(total-flags)+' without flags'
+ for(const [opt,key] of [['a','key'],['b','tkey']]){
+ if(q[opt].length<2)editing.add(opt)
+ const editingNow=editing.has(opt)
+ el('editor'+opt).hidden=!editingNow
+ el('list'+opt).hidden=editingNow
+ el('edit'+opt).disabled=editingNow&&q[opt].filter(v=>v.trim()).length<2
+ el('edit'+opt).innerHTML=editingNow?'<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-check"/></svg> Done':'<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-edit"/></svg> Edit choices'
+ el('list'+opt).replaceChildren()
+ q[opt].forEach((v,i)=>{
+ const letter=letters[i]||'?',chosen=q[key].includes(letter)
+ const b=document.createElement('button'),tag=document.createElement('span'),label=document.createElement('span'),mark=document.createElement('span')
+ b.className='choice'+(chosen?' chosen':'')
+ b.setAttribute?.('aria-pressed',String(chosen));b.title='Toggle '+letter+' in answer key'
+ tag.textContent=letter;label.textContent=v||'Empty choice';mark.innerHTML=chosen?'<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-check"/></svg> ':''
+ b.append(tag,label,mark)
+ b.onclick=()=>{
+ const set=new Set(q[key]);if(chosen)set.delete(letter);else set.add(letter)
+ el(key).value=[...set].sort().join('');el(key).oninput()
+ el('list'+opt).children?.[i]?.focus?.({preventScroll:true})
+ }
+ el('list'+opt).append(b)
+ })
+ }
+}
+for(const opt of ['a','b'])el('edit'+opt).onclick=()=>{
+ if(editing.has(opt))editing.delete(opt);else editing.add(opt)
+ drawDesk(inspectPair(rows[current]))
+ if(editing.has(opt))el(opt).focus?.()
+}
+el('prev').onclick=()=>jump(stepQuestion(-1))
+el('next').onclick=()=>jump(stepQuestion(1))
+el('all').onclick=()=>{flaggedOnly=false;drawDesk(inspectPair(rows[current]))}
+el('flagged').onclick=()=>{flaggedOnly=true;drawDesk(inspectPair(rows[current]))}
+el('search').oninput=()=>drawDesk(inspectPair(rows[current]))
+for(const [id,panel,other] of [['openPapers','papers','blind'],['openReader','blind','papers']])el(id).onclick=()=>{
+ el(other).open=false;el(panel).open=!el(panel).open;el('exports').open=false
+}
+if(document.addEventListener)document.addEventListener('click',e=>{
+ if(!el('exports').contains(e.target)||e.target.closest('button'))el('exports').open=false
+})
+
+let vocabulary=[]
+try{vocabulary=JSON.parse(localStorage.getItem('sq.terms.v1')||'[]').filter(v=>Array.isArray(v)&&v.length===2&&v.every(x=>typeof x==='string'&&x.trim()))}catch{}
+function fairness(q,terms=vocabulary){
+ const findings=[]
+ const flag=(level,msg)=>findings.push({level,msg})
+ for(const [en,ta] of terms){
+ const has=x=>(' '+x.toLowerCase().replace(/[^\p{L}\p{M}\d]+/gu,' ')+' ').includes(' '+en.toLowerCase()+' ')
+ if(has(q.en)&&!q.ta.normalize().includes(ta)||q.a.some(has)&&!q.b.some(x=>x.normalize().includes(ta)))flag('Review','Terminology · check '+en+' → '+ta)
+ }
+ if(/விடை\s*[:=]|சரியான விடை\s+[A-Z]|குறிப்பு\s*[:=]/.test(q.ta)&&!/\b(answer|hint)\s*[:=]/i.test(q.en))flag('High','Possible extra clue in Tamil')
+ if(/\b(if|provided that|assuming)\b/i.test(q.en)&&!/(எனில்|என்றால்|ஆனால்|பட்சத்தில்|கொண்டால்|இருந்தால்)/.test(q.ta))flag('Review','Check whether a condition was omitted')
+ if(/\b(explain|prove|justify|show your work)\b/i.test(q.en)&&!/விளக்க|நிரூபி|காரண|காட்டுக/.test(q.ta))flag('Review','Check required reasoning steps')
+ if(q.alignment?.conflict)flag('Review','Suggested option alignment disagrees with the key. Verify manually.')
+ return findings
+}
+function matchOptions(q,{model,scores,back}){
+ const a=q.a.map(optionId),b=q.b.map(optionId),unique=(v,x)=>v.filter(t=>t===x).length===1
+ const map=a.map(x=>unique(a,x)&&unique(b,x)?b.indexOf(x):-1)
+ const exact=map.slice(),safe=x=>!/\d|[+−=<>%]|இரண்டும்|\bboth\b/i.test(x)
+ const normalize=x=>x.trim().toLowerCase().replace(/\s+/g,' ').replace(/\.$/,'').replace(/^([a-z]{3,}) ([a-z]{3,})$/,'$1$2')
+ const translated=new Set(),blocked=new Set()
+ if(back?.length===b.length){
+ const src=q.a.map(normalize),dst=back.map(normalize)
+ src.forEach((x,i)=>{
+ const j=dst.indexOf(x)
+ if(j<0||map[i]>=0||exact.includes(j)||!safe(q.a[i])||!safe(q.b[j])||!unique(src,x)||!unique(dst,x)||!/[\u0b80-\u0bff]/.test(q.b[j]))return
+ if(Math.max(...scores[i])-scores[i][j]>.06){blocked.add(i);return}
+ map[i]=j;translated.add(i)
+ })
+ }
+ const reserved=map.slice()
+ const rank=v=>v.map((s,i)=>({s,i})).sort((x,y)=>y.s-x.s)
+ const clear=r=>r[0].s>=.65&&r[0].s-r[1].s>=.06
+ scores.forEach((v,i)=>{
+ const r=rank(v),j=r[0].i,c=rank(scores.map(row=>row[j]))
+ if(map[i]<0&&!blocked.has(i)&&!reserved.includes(j)&&unique(a,a[i])&&unique(b,b[j])&&safe(q.a[i])&&safe(q.b[j])&&clear(r)&&clear(c)&&c[0].i===i)map[i]=j
+ })
+ const conflict=!map.includes(-1)&&!!q.key&&!!q.tkey&&[...q.key].map(k=>letters[map[letters.indexOf(k)]]).sort().join('')!==[...q.tkey].sort().join('')
+ return {model,map,back,conflict,summary:map.map((j,i)=>letters[i]+' → '+(j<0?'review':letters[j]+(exact[i]>=0?' (exact)':translated.has(i)?' (translated suggestion)':' (embedding suggestion)'))).join('   ·   ')}
+}
+function trial(q,ta){
+ const original=structuredClone(meaningInput(q)),fixed={...original,ta}
+ let i=0,end=0
+ while(i<Math.min(ta.length,q.ta.length)&&ta[i]===q.ta[i])i++
+ while(end<Math.min(ta.length,q.ta.length)-i&&ta.at(-1-end)===q.ta.at(-1-end))end++
+ const restored=ta.slice(0,i)+q.ta.slice(i,q.ta.length-end)+ta.slice(ta.length-end)
+ const variants=[original,fixed,{...original,b:original.b.map((v,k)=>k?v:' '+v+' ')},{...fixed,ta:restored}]
+ const runs=variants.map(v=>{
+ const r=localCheck(v)
+ if(!r?.left||!r.right||[...r.left,...r.right].some(s=>!['supported','contradicted'].includes(s)))return null
+ const answers=(states,opts)=>opts.filter((_,i)=>states[i]==='supported').map(optionId).sort()
+ const en=answers(r.left,v.a),tm=answers(r.right,v.b)
+ return en.length&&tm.length?{en,tm,agree:JSON.stringify(en)===JSON.stringify(tm)}:null
+ })
+ const ids=original.a.map(optionId),other=original.b.map(optionId)
+ const passed=!!ta.trim()&&!!q.ta.trim()&&ids.length>=2&&ta!==q.ta&&new Set(ids).size===ids.length&&JSON.stringify(ids.sort())===JSON.stringify(other.sort())&&runs.every((r,k)=>r&&r.agree===(k===1)&&JSON.stringify(r.en)===JSON.stringify(runs[0].en)&&(k===1||JSON.stringify(r)===JSON.stringify(runs[0])))
+ return {variants,runs,passed,status:passed?'Checking corrected meaning locally…':'Not established · incomplete or inconsistent answer evidence.'}
+}
+function simulate(){
+ const tests=[
+ ['Negation','Which is not even?','எது இரட்டைப்படை எண் அல்ல?',' அல்ல',''],
+ ['Value','Calculate 2 + 3','2 + 3 கணக்கிடுக','3','4'],
+ ['Unit','Convert 2 kg to grams','2 kg கிராம்களாக மாற்றுக','kg','g'],
+ ['Comparison','Is 3 > 2? Enter 1 for yes or 0 for no.','3 > 2 சரியா? சரி எனில் 1 அல்லது தவறு எனில் 0 எனப் பதிவிடுக.','>','<'],
+ ['Clue','Calculate 2 + 3','2 + 3 கணக்கிடுக','கணக்கிடுக','கணக்கிடுக. விடை: B'],
+ ['Reference','Which choices are even? Select the most complete answer.','எவை இரட்டைப்படை எண்கள்? மிக முழுமையான விடையைத் தேர்ந்தெடுக்கவும்.','A மற்றும் C','A மற்றும் B']]
+ return tests.map(([name,en,ta,x,y],i)=>{
+ const a=[['2','3','4'],['4','5','6'],['200','2000','20'],['1','0'],['4','5','6'],['2','3','4','Both A and C']][i]
+ const b=i===5?['2','3','4','A மற்றும் C இரண்டும்']:a.slice()
+ const key='BBBABD'[i]
+ const clean={en,ta,a,b,key,tkey:key},bad={...clean,ta:ta.replace(x,y),b:i===5?b.map(s=>s.replace(x,y)):b.slice()}
+ const flags=q=>[...audit(q).issues,...fairness(q,[])].map(f=>f.msg)
+ const base=flags(clean),delta=flags(bad).filter(m=>!base.includes(m))
+ return name+' · '+(delta.length?'detected':'missed')+(base.length?' · baseline flagged':'')
+ })
+}
+function labView(){
+ const q=rows[current],groups=Array.from({length:5},()=>[])
+ rows.forEach((v,i)=>{
+ const issues=inspectPair(v).issues
+ ;[issues.some(x=>x.level==='Critical'),issues.some(x=>x.level==='High')||v.readers?.some(x=>x.verdict==='Meaning changed'),issues.some(x=>/terminology/i.test(x.msg)),issues.some(x=>x.level==='Uncertain'||/uncertain/i.test(x.msg))||Object.values(v.meaning||{}).some(x=>x.verdict==='uncertain'),!v.decision||['Pending','Needs second reader'].includes(v.decision)].forEach((yes,k)=>{if(yes)groups[k].push(i)})
+ })
+ el('risks').replaceChildren()
+ ;['Critical','Meaning risk','Terminology','Uncertain','Pending'].forEach((label,k)=>{
+ const btn=document.createElement('button'),ids=groups[k]
+ btn.textContent=label+' · '+ids.length
+ btn.disabled=!ids.length
+ btn.onclick=()=>{flaggedOnly=false;el('search').value='';jump(ids.find(i=>i>current)??ids[0])}
+ el('risks').append(btn)
+ })
+ el('mapping').textContent=q.alignment?.summary||q.mapMessage||'Exact matches stay fixed. Suggested matches need human review.'
+ const t=q.experiment
+ el('trialResult').textContent=t?t.runs.map((r,i)=>['Original','Correction','Spacing control','Restored'][i]+' · '+(r?r.en.join(', ')+' ↔ '+r.tm.join(', '):'unknown')).join('\n')+'\n'+t.status:'Tests a proposed Tamil stem without editing the paper.'
+ el('candidate').value=q.candidate??suggestions(q).find(x=>x.field==='ta')?.value??q.ta
+ el('terms').replaceChildren()
+ vocabulary.forEach(([en,ta],i)=>{
+ const b=document.createElement('button')
+ b.textContent=en+' → '+ta+' ×';b.title='Remove term'
+ b.onclick=()=>{vocabulary.splice(i,1);saveTerms()}
+ el('terms').append(b)
+ })
+}
+function saveTerms(){
+ try{localStorage.setItem('sq.terms.v1',JSON.stringify(vocabulary));el('termNote').textContent='Saved in this browser.'}catch{el('termNote').textContent='Session only · storage unavailable.'}
+ render()
+}
+el('remember').onclick=()=>{
+ const en=el('sourceTerm').value.trim().toLowerCase(),ta=el('targetTerm').value.trim().normalize()
+ if(!el('approvedTerm').checked||!/^[a-z]+(?: [a-z]+)*$/.test(en)||!/[அ-௿]/.test(ta)){el('termNote').textContent='Enter an English term and Tamil equivalent and confirm teacher approval.';return}
+ if(vocabulary.some(v=>v[0]===en)){el('termNote').textContent='Remove the existing term before replacing it.';return}
+ vocabulary.push([en,ta]);el('approvedTerm').checked=false;el('sourceTerm').value=el('targetTerm').value='';saveTerms()
+}
+el('simulate').onclick=()=>el('simulation').textContent=simulate().join('\n')
+el('candidate').oninput=()=>{const q=rows[current];q.candidate=el('candidate').value;delete q.experiment;el('trialResult').textContent='Draft changed · rerun test.'}
+el('runTrial').onclick=async()=>{
+ const q=rows[current],ta=el('candidate').value.trim()
+ if(!ta||ta===q.ta){el('trialResult').textContent='Enter a different Tamil stem first.';return}
+ q.candidate=ta
+ const t=q.experiment=trial(q,ta)
+ labView()
+ if(!t.passed)return
+ try{
+ const res=await fetch('/review-local',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(t.variants[1])})
+ if(!res.ok)throw Error()
+ t.review=await res.json()
+ t.status=(t.review.verdict==='equivalent'?'Supported in this rule-based test · confirm with a Tamil reader.':'Not established · meaning unconfirmed.')+' '+t.review.reason
+ }catch{t.status='Not established · local meaning review unavailable.'}
+ if(rows[current]===q&&q.experiment===t)labView()
+}
+el('alignChoices').onclick=async()=>{
+ const q=rows[current],rev=q.rev
+ if(q.mapMessage==='Matching…')return
+ delete q.alignment;q.mapMessage='Matching…';labView()
+ try{
+ const res=await fetch('/align',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({a:q.a,b:q.b})})
+ if(!res.ok)throw Error()
+ const result=await res.json()
+ if(q.rev!==rev)return
+ q.alignment=matchOptions(q,result);delete q.mapMessage
+ }catch{if(q.rev===rev)q.mapMessage='Unavailable · check option counts and the local embedding model.'}
+ if(rows[current]===q)render()
+}
+
+show(0)
+</script>

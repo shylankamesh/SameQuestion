@@ -1,0 +1,23 @@
+SameQuestion | English and Tamil exam review
+
+QUICK START
+Open SameQuestion-Offline.html in a desktop browser. No account or installation is needed. Try Question 1, inspect the proposed correction, then use Undo. Paste text or load review JSON under Import papers. Use Export > Review JSON before closing to save your work. Teacher terminology may persist in the browser. Use practice papers only.
+
+TO EDIT THE WEBSITE
+Open index.html for layout, styling and interface logic. The three browser scripts are audit.js (checks), solver.js (answer reasoning) and examples.js (demo questions). Open index.html beside those scripts to test edits. The offline HTML is a snapshot. Rebuild it from this folder with python build-offline.py.
+
+LOCAL SERVER
+Install Node.js 24. Extract the entire ZIP before starting. Run Start.cmd on Windows or run node server.js in this folder. Visit http://127.0.0.1:4325/ on the same computer. Keep the terminal open and press Ctrl+C to stop. This address works only on the computer running the server. Do not expose this development server to the internet.
+
+OPTIONAL FEATURES
+For PDF and OCR, run npm ci --ignore-scripts in this folder, then restart the server. This downloads dependencies. Check OCR and option order against the scan.
+
+For AI, install and start Ollama on this computer. Download the models you need in a terminal. These downloads can take several GB.
+  ollama pull qwen3:4b-instruct
+  ollama pull qwen3:1.7b
+  ollama pull qwen3.5:4b
+  ollama pull qwen3-embedding:0.6b
+The first two support answer checking. The third supports local meaning review and the fourth matches options. For optional Tamil back-translation on Windows, install Python and run python setup-indic.py. This downloads libraries and weights into runtime. No weights or API keys are included. Cloud review is optional and requires a separately configured OPENAI_API_KEY and explicit approval. Never share keys, private reviews or your runtime folder.
+
+CHECKS
+Run node arithmetic-test.js, node lab-test.js and node desk-test.js from this folder. The app is a prototype. Review every finding with a fluent reader. Matching answers do not prove equivalent meanings.

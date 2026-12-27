@@ -1,0 +1,60 @@
+{
+  "sha": "a7ecdc0ba73148c6e1d051ca372332471d8aff4f",
+  "siblings": [
+    {
+      "rfilename": "config.json",
+      "size": 1370,
+      "sha256": "7268e8cc0fb12d2791d5380595eb44039d03a2066c995f99a1bcc9da8d1100a6"
+    },
+    {
+      "rfilename": "decoder_model.onnx",
+      "size": 1585382,
+      "sha256": "845cdbaf0ee97d3c8ddff249a2e2d6e475d7ae1781157fcc6d0d651405bb8dd6"
+    },
+    {
+      "rfilename": "decoder_shared.onnx.data",
+      "size": 110052040,
+      "sha256": "abe939ce4d60bcbb9744790640188686c8af084083eb50d63bdbb7266a325d9a"
+    },
+    {
+      "rfilename": "decoder_with_past_model.onnx",
+      "size": 1398395,
+      "sha256": "bcc818db56bc681fab2d50ca31b99dbcb5f82abbce4dccc92946edf5906fa86e"
+    },
+    {
+      "rfilename": "dict.SRC.json",
+      "size": 3391208,
+      "sha256": "3d3b180702520742dec423a5a7f7b4e3dad399d69e40ca7df294a1567884bed5"
+    },
+    {
+      "rfilename": "dict.TGT.json",
+      "size": 644755,
+      "sha256": "13c3a162fe655dbe99c790a413675c5d0634cd771fadcefe8d407676a7d1a311"
+    },
+    {
+      "rfilename": "encoder_model.onnx",
+      "size": 831436,
+      "sha256": "79dd1c3d9f90f8bbd48effcc2d150616ac3a97525c8081481f14cd5095567ca6"
+    },
+    {
+      "rfilename": "encoder_model.onnx.data",
+      "size": 120068096,
+      "sha256": "6c402df00dfc45a69607e0231e1e5fd884508b19ca664836c94dd61bfa1ba137"
+    },
+    {
+      "rfilename": "generation_config.json",
+      "size": 163,
+      "sha256": "6c8b29ae72e680d5a2d9e849567f6f556d3f4e9bbd42434964a646f49b556972"
+    },
+    {
+      "rfilename": "model.SRC",
+      "size": 3256903,
+      "sha256": "ac9257c8e76b8b607705b959cc3d075656ea33032f7a974e467b8941df6e98d4"
+    },
+    {
+      "rfilename": "model.TGT",
+      "size": 759425,
+      "sha256": "3cedc5cbcc740369b76201942a0f096fec7287fee039b55bdb956f301235b914"
+    }
+  ]
+}
