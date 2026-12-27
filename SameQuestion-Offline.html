@@ -98,6 +98,7 @@ section{margin-bottom:16px;padding:20px 22px}section b{font-size:17px;letter-spa
 <section id="result" aria-live="polite"></section>
 <details class="lab"><summary>Investigate this pair</summary>
 <button id="alignChoices">Match choices locally</button><p id="mapping" aria-live="polite"></p>
+<label>Tamil choice that matches each English choice, in order<input id="mapInput" maxlength="80" autocomplete="off" placeholder="Example · B A D C"></label> <button id="confirmMap">Confirm matching</button><p id="mapNote" aria-live="polite"></p>
 <h4>Controlled correction test</h4><label>Proposed Tamil stem<textarea id="candidate" lang="ta"></textarea></label>
 <button id="runTrial">Test correction locally</button><p id="trialResult" aria-live="polite"></p>
 <small>English ↔ Tamil supported choices. The control adds spaces to the first choice. The offline test only compares rule-based answer sets.</small></details>
@@ -155,24 +156,44 @@ function mathSolve(stem,options){
  }else return null
  return nums.map(n=>test(n)?'supported':'contradicted')
 }
+// Match every English choice to one Tamil choice. Exact matches always win.
+// Otherwise use a reviewer-confirmed match, then a complete AI suggestion.
+function validMap(map,n){
+ return Array.isArray(map)&&map.length===n&&new Set(map).size===n&&map.every(j=>Number.isInteger(j)&&j>=0&&j<n)
+}
+function pairChoices(q){
+ const a=q.a.map(optionId),b=q.b.map(optionId),n=a.length
+ if(b.length!==n||new Set(a).size!==n||new Set(b).size!==n)return null
+ const exact=a.map(x=>b.indexOf(x))
+ if(validMap(exact,n))return {map:exact,source:'exact'}
+ for(const [source,map] of [['confirmed',q.optionMap],['suggested',q.alignment?.map]])
+ if(validMap(map,n)&&exact.every((j,i)=>j<0||j===map[i]))return {map:[...map],source}
+ return null
+}
 function compareSets(q,left,right){
  const describe=(opts,states)=>opts.flatMap((v,i)=>states[i]==='supported'?[String.fromCharCode(65+i)+' · '+v]:[])
  const a=describe(q.a,left),b=describe(q.b,right)
  const result={english:a,tamil:b,left,right}
- const norm=optionId
- const src=q.a.map(norm),dst=q.b.map(norm)
+ const pair=pairChoices(q)
+ if(pair)result.matching=pair.source
  if([...left,...right].some(x=>!['supported','contradicted'].includes(x)))result.status='Uncertain · unresolved options'
- else if(src.length!==dst.length||new Set(src).size!==src.length||new Set(dst).size!==dst.length||!src.every(x=>dst.includes(x)))result.status='Uncertain · verify option alignment'
- else if(src.some((x,i)=>left[i]!==right[dst.indexOf(x)]))result.status='Answer set changed · review translation'
+ else if(!pair)result.status='Uncertain · verify option alignment'
+ else if(pair.map.some((j,i)=>left[i]!==right[j]))result.status='Answer set changed · review translation'
  else if(a.length!==1)result.status='Matching sets · check for zero or multiple answers'
  else result.status='Answer sets match · reviewer sign-off needed'
  return result
+}
+// A model can answer wrongly in either language, so a difference is not proof of a bad translation.
+function compareAI(q,left,right){
+ const r=compareSets(q,left,right)
+ if(r.status.startsWith('Answer set changed'))r.status='AI answers differ · check the translation and the AI answers'
+ return r
 }
 function localCheck(q){
  const a=mathSolve(q.en,q.a),b=mathSolve(q.ta,q.b)
  return a&&b?compareSets(q,a,b):null
 }
-if(typeof module!=='undefined')module.exports={localCheck,compareSets}
+if(typeof module!=='undefined')module.exports={localCheck,compareSets,compareAI,pairChoices,validMap}
 function quantitySolve(s,opts){
  const speed=s.match(/^(?:convert )?(\d+(?:\.\d+)?) (km\/h|m\/s) (?:to |வேகத்தை )(km\/h|m\/s)(?: ஆக மாற்றுக)?[.?]?$/i)
  const mass=s.match(/^(?:how many grams are in )?(\d+(?:\.\d+)?) (kg|g)(?: என்பது எத்தனை கிராம்)?[.?]?$/i)
@@ -227,7 +248,7 @@ async function reviewedSolve(input,send){
  const rules=typeof audit==='function'?audit({...input,key:'A',tkey:'A'}):require('./audit')({...input,key:'A',tkey:'A'})
  if(rules.issues.some(issue=>issue.msg.includes('verify terminology')||issue.msg.includes('negation')))return {model,method:'review',status:'Manual review · verify the wording flagged below',raw}
  }
- return {...compareSets(input,first.left,first.right),method:raw.length===3?'cross-checked':'two passes',model,raw}
+ return {...compareAI(input,first.left,first.right),method:raw.length===3?'cross-checked':'two passes',model,raw}
 }
 if(typeof module!=='undefined')Object.assign(module.exports,{reviewedSolve,mathSolve,incompletePair})
 const glossary=new Map(Object.entries({
@@ -488,6 +509,9 @@ function audit(q){
  const canonical=typeof optionId==='function'?optionId:require('./solver').optionId
  const refs=s=>/both|இரண்டும்/i.test(s)?s.match(/\b[A-Z]\b/g)||[]:null
  const map=a.map(s=>b.findIndex(t=>canonical(t)===canonical(s)))
+ // A reviewer-confirmed match fills only the gaps that exact matching left.
+ const om=q.optionMap
+ if(a.length===b.length&&Array.isArray(om)&&om.length===a.length&&new Set(om).size===a.length&&om.every(j=>Number.isInteger(j)&&j>=0&&j<b.length)&&map.every((j,i)=>j<0||j===om[i]))om.forEach((j,i)=>map[i]=j)
  a.forEach((s,i)=>{
  const r=refs(s);if(!r)return
  const j=b.findIndex(t=>refs(t));if(j<0)return
@@ -567,6 +591,8 @@ function inspectPair(q){
  if(!expected)add('Review',name+' · no supported choices')
  else if(k&&[...k].sort().join('')!==expected)add('Review',name+' · supplied key '+k+' differs from supported choices '+expected)
  }
+ if(r.matching==='suggested')add('Review','Option matching is an AI suggestion. Confirm it under Investigate this pair.')
+ if(r.status.startsWith('AI answers differ'))add('Review','AI answers differ after matching choices. The translation or the AI may be wrong.')
  if(r.status.startsWith('Answer set changed'))add('Critical','Supported choices differ after alignment')
  }else if(r?.status)add('Review',r.status)
  return report
@@ -593,13 +619,14 @@ function suggestions(q){
  return items
 }
 function snapshot(q){
- return {singleBest:q.singleBest===true,paperNumber:q.paperNumber,readers:structuredClone(q.readers||[]),en:q.en,ta:q.ta,a:[...q.a],b:[...q.b],key:q.key,tkey:q.tkey,decision:q.decision||'Pending',reason:q.reason||''}
+ return {optionMap:q.optionMap?[...q.optionMap]:undefined,singleBest:q.singleBest===true,paperNumber:q.paperNumber,readers:structuredClone(q.readers||[]),en:q.en,ta:q.ta,a:[...q.a],b:[...q.b],key:q.key,tkey:q.tkey,decision:q.decision||'Pending',reason:q.reason||''}
 }
 function readPairs(input){
  if(!Array.isArray(input)||!input.length||input.length>500)throw Error('Choose a JSON array of 1–500 pairs.')
  return input.map(entry=>{
  const q=entry?.question||entry
  if(!q||!['en','ta','key','tkey'].every(f=>typeof q[f]==='string'&&q[f].length<=5000)||!['a','b'].every(f=>Array.isArray(q[f])&&q[f].length<=26&&q[f].every(t=>typeof t==='string'&&t.length<=2000)))throw Error('Invalid pair. Check question fields and options.')
+ if(q.optionMap!=null&&!validMap(q.optionMap,q.a.length))throw Error('Invalid option matching.')
  const item=snapshot(q)
  if((item.paperNumber!==undefined&&!Number.isInteger(item.paperNumber))||!Array.isArray(item.readers)||item.readers.some(v=>!v||!['name','reason','verdict','time'].every(k=>typeof v[k]==='string')))throw Error('Invalid reader information.')
  if(typeof item.reason!=='string'||!['Pending','Confirm issue','Dismiss flag','Needs second reader'].includes(item.decision))throw Error('Invalid reviewer fields.')
@@ -635,6 +662,8 @@ function answerView(){
  else{
  add((math?'Local rules · ':'AI · ')+r.status)
  if(r.english)add('English: '+(r.english.join(', ')||'None supported')+'  /  Tamil: '+(r.tamil.join(', ')||'None supported'))
+ if(r.status.includes('verify option alignment'))add('Match the choices under Investigate this pair to compare these answers.')
+ else if(r.matching&&r.matching!=='exact')add(r.matching==='confirmed'?'Choices matched by reviewer.':'Choices matched by AI suggestion · needs confirmation.')
  if(q.ai?.method==='calculation')add(q.ai.conflict?'AI disagreed or was uncertain. Local rules take priority.':'AI agreed with the calculation.')
  if(q.ai?.method==='cross-checked')add('Direct solvers agreed after the option-order check. Verify the translation separately.')
  if(q.ai?.method==='two passes')add('Both option orders agreed. Verify with a fluent reader.')
@@ -675,7 +704,9 @@ el('run').onclick=async()=>{
  if(!model){q.message='Enter the installed model name first.';return answerView()}
  q.busy=true;q.message='Checking three answer paths…';delete q.ai;answerView()
  try{
- const report=await reviewedSolve({en,ta,a,b,model},async payload=>{
+ if(!localCheck(q)&&!pairChoices(q)&&a.length===b.length)await suggestMatching(q)
+ if(q.rev!==rev)return
+ const report=await reviewedSolve({en,ta,a,b,model,optionMap:q.optionMap,alignment:q.alignment},async payload=>{
  if(q.rev!==rev)throw Error('Question changed')
  if(q===rows[current])el('status').textContent=payload.model!==model?'Checking with the second model…':payload.a===a?'Checking English, Tamil and the IndicTrans2 translation…':'Checking again with rotated options…'
  const res=await fetch('/solve',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...payload,singleBest:q.singleBest===true&&b.length===4&&a.length===4,withTranslation:payload.a===a&&payload.model===model})})
@@ -683,7 +714,7 @@ el('run').onclick=async()=>{
  return res.json()
  })
  const pivot=report.raw[0]?.pivot
- if(pivot&&!localCheck(q)&&(pivot.error||pivot.disagrees||pivot.flags?.length))report.status='Manual review · translation check unresolved'
+ if(pivot&&!localCheck(q)&&!pivot.error&&(pivot.disagrees||pivot.flags?.length))report.status='Manual review · translation check unresolved'
  if(q.rev===rev){q.ai=report;q.message=model+' · '+report.raw.length+' pass(es) · keys withheld';q.decision='Pending';if(rows[current]===q)el('decision').value='Pending'}
  }catch(e){if(q.rev===rev)q.message=e.message}
  finally{q.busy=false;render()}
@@ -719,6 +750,7 @@ for(const f of fields)el(f).oninput=()=>{
  if(!q.original)q.original=snapshot(q)
  q[f]=['a','b'].includes(f)?v.split('\n'):f.endsWith('key')?v.toUpperCase().replace(/[, ]/g,''):v
  if(q.undo?.field===f&&JSON.stringify(q[f])!==JSON.stringify(q.undo.applied))delete q.undo
+ if(['a','b'].includes(f))delete q.optionMap
  if(!['decision','reason'].includes(f)){if(!['key','tkey'].includes(f)){q.readers=[];delete q.meaning;delete q.meaningError;clearConsent();if(q.a.length!==4||q.b.length!==4)q.singleBest=false;}delete q.ai;delete q.message;delete q.experiment;delete q.candidate;delete q.mapMessage;delete q.alignment;q.rev=(q.rev||0)+1;el('decision').value=q.decision='Pending'}
  render()
 }
@@ -751,6 +783,7 @@ function updateCorrections(q){
  }
  }
  if(q.undo)text('button','Undo last draft').onclick=()=>{
+ if(['a','b'].includes(q.undo.field))delete q.optionMap
  q[q.undo.field]=q.undo.old;q.decision='Pending';delete q.undo;delete q.meaning;delete q.meaningError;clearConsent();q.readers=[];delete q.ai;delete q.message;delete q.experiment;delete q.candidate;delete q.mapMessage;delete q.alignment;q.rev=(q.rev||0)+1;show(current)
  }
  if(q.original){
@@ -1210,6 +1243,10 @@ function labView(){
  el('risks').append(btn)
  })
  el('mapping').textContent=q.alignment?.summary||q.mapMessage||'Exact matches stay fixed. Suggested matches need human review.'
+ const pair=pairChoices(q)
+ el('mapInput').value=pair?pair.map.map(j=>letters[j]).join(' '):''
+ el('confirmMap').disabled=!!q.busy||q.a.length!==q.b.length||pair?.source==='exact'
+ el('mapNote').textContent=!pair?'Not matched yet. Enter the Tamil letters in English order.':({exact:'All choices match exactly.',confirmed:'Confirmed by reviewer.',suggested:'AI suggestion. Check each choice, then confirm.'})[pair.source]
  const t=q.experiment
  el('trialResult').textContent=t?t.runs.map((r,i)=>['Original','Correction','Spacing control','Restored'][i]+' · '+(r?r.en.join(', ')+' ↔ '+r.tm.join(', '):'unknown')).join('\n')+'\n'+t.status:'Tests a proposed Tamil stem without editing the paper.'
  el('candidate').value=q.candidate??suggestions(q).find(x=>x.field==='ta')?.value??q.ta
@@ -1232,6 +1269,7 @@ el('remember').onclick=()=>{
  vocabulary.push([en,ta]);el('approvedTerm').checked=false;el('sourceTerm').value=el('targetTerm').value='';saveTerms()
 }
 el('simulate').onclick=()=>el('simulation').textContent=simulate().join('\n')
+el('alignChoices').onclick=()=>suggestMatching(rows[current])
 el('candidate').oninput=()=>{const q=rows[current];q.candidate=el('candidate').value;delete q.experiment;el('trialResult').textContent='Draft changed · rerun test.'}
 el('runTrial').onclick=async()=>{
  const q=rows[current],ta=el('candidate').value.trim()
@@ -1249,8 +1287,24 @@ el('runTrial').onclick=async()=>{
  }catch{t.status='Not established · local meaning review unavailable.'}
  if(rows[current]===q&&q.experiment===t)labView()
 }
-el('alignChoices').onclick=async()=>{
- const q=rows[current],rev=q.rev
+el('confirmMap').onclick=()=>{
+ const q=rows[current],map=[...el('mapInput').value.toUpperCase().replace(/[^A-Z]/g,'')].map(l=>letters.indexOf(l))
+ if(q.busy)return
+ const exact=q.a.map(x=>q.b.map(optionId).indexOf(optionId(x)))
+ if(!validMap(map,q.a.length)||q.a.length!==q.b.length){el('mapNote').textContent='Use each Tamil letter once, for example B A D C.';return}
+ if(exact.some((j,i)=>j>=0&&j!==map[i])){el('mapNote').textContent='This conflicts with choices that match exactly. Check the order.';return}
+ q.optionMap=map
+ // Reuse the stored answers. A held "Manual review" result stays held.
+ if(q.ai?.left&&q.ai.method!=='calculation'){
+ const next=compareAI(q,q.ai.left,q.ai.right)
+ if(q.ai.status.startsWith('Manual review'))next.status=q.ai.status
+ Object.assign(q.ai,next)
+ }
+ q.decision=el('decision').value='Pending'
+ render()
+}
+async function suggestMatching(q){
+ const rev=q.rev
  if(q.mapMessage==='Matching…')return
  delete q.alignment;q.mapMessage='Matching…';labView()
  try{

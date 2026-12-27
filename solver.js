@@ -31,24 +31,44 @@ function mathSolve(stem,options){
  }else return null
  return nums.map(n=>test(n)?'supported':'contradicted')
 }
+// Match every English choice to one Tamil choice. Exact matches always win.
+// Otherwise use a reviewer-confirmed match, then a complete AI suggestion.
+function validMap(map,n){
+ return Array.isArray(map)&&map.length===n&&new Set(map).size===n&&map.every(j=>Number.isInteger(j)&&j>=0&&j<n)
+}
+function pairChoices(q){
+ const a=q.a.map(optionId),b=q.b.map(optionId),n=a.length
+ if(b.length!==n||new Set(a).size!==n||new Set(b).size!==n)return null
+ const exact=a.map(x=>b.indexOf(x))
+ if(validMap(exact,n))return {map:exact,source:'exact'}
+ for(const [source,map] of [['confirmed',q.optionMap],['suggested',q.alignment?.map]])
+ if(validMap(map,n)&&exact.every((j,i)=>j<0||j===map[i]))return {map:[...map],source}
+ return null
+}
 function compareSets(q,left,right){
  const describe=(opts,states)=>opts.flatMap((v,i)=>states[i]==='supported'?[String.fromCharCode(65+i)+' · '+v]:[])
  const a=describe(q.a,left),b=describe(q.b,right)
  const result={english:a,tamil:b,left,right}
- const norm=optionId
- const src=q.a.map(norm),dst=q.b.map(norm)
+ const pair=pairChoices(q)
+ if(pair)result.matching=pair.source
  if([...left,...right].some(x=>!['supported','contradicted'].includes(x)))result.status='Uncertain · unresolved options'
- else if(src.length!==dst.length||new Set(src).size!==src.length||new Set(dst).size!==dst.length||!src.every(x=>dst.includes(x)))result.status='Uncertain · verify option alignment'
- else if(src.some((x,i)=>left[i]!==right[dst.indexOf(x)]))result.status='Answer set changed · review translation'
+ else if(!pair)result.status='Uncertain · verify option alignment'
+ else if(pair.map.some((j,i)=>left[i]!==right[j]))result.status='Answer set changed · review translation'
  else if(a.length!==1)result.status='Matching sets · check for zero or multiple answers'
  else result.status='Answer sets match · reviewer sign-off needed'
  return result
+}
+// A model can answer wrongly in either language, so a difference is not proof of a bad translation.
+function compareAI(q,left,right){
+ const r=compareSets(q,left,right)
+ if(r.status.startsWith('Answer set changed'))r.status='AI answers differ · check the translation and the AI answers'
+ return r
 }
 function localCheck(q){
  const a=mathSolve(q.en,q.a),b=mathSolve(q.ta,q.b)
  return a&&b?compareSets(q,a,b):null
 }
-if(typeof module!=='undefined')module.exports={localCheck,compareSets}
+if(typeof module!=='undefined')module.exports={localCheck,compareSets,compareAI,pairChoices,validMap}
 function quantitySolve(s,opts){
  const speed=s.match(/^(?:convert )?(\d+(?:\.\d+)?) (km\/h|m\/s) (?:to |வேகத்தை )(km\/h|m\/s)(?: ஆக மாற்றுக)?[.?]?$/i)
  const mass=s.match(/^(?:how many grams are in )?(\d+(?:\.\d+)?) (kg|g)(?: என்பது எத்தனை கிராம்)?[.?]?$/i)
@@ -103,7 +123,7 @@ async function reviewedSolve(input,send){
  const rules=typeof audit==='function'?audit({...input,key:'A',tkey:'A'}):require('./audit')({...input,key:'A',tkey:'A'})
  if(rules.issues.some(issue=>issue.msg.includes('verify terminology')||issue.msg.includes('negation')))return {model,method:'review',status:'Manual review · verify the wording flagged below',raw}
  }
- return {...compareSets(input,first.left,first.right),method:raw.length===3?'cross-checked':'two passes',model,raw}
+ return {...compareAI(input,first.left,first.right),method:raw.length===3?'cross-checked':'two passes',model,raw}
 }
 if(typeof module!=='undefined')Object.assign(module.exports,{reviewedSolve,mathSolve,incompletePair})
 const glossary=new Map(Object.entries({

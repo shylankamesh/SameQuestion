@@ -31,6 +31,9 @@ function audit(q){
  const canonical=typeof optionId==='function'?optionId:require('./solver').optionId
  const refs=s=>/both|இரண்டும்/i.test(s)?s.match(/\b[A-Z]\b/g)||[]:null
  const map=a.map(s=>b.findIndex(t=>canonical(t)===canonical(s)))
+ // A reviewer-confirmed match fills only the gaps that exact matching left.
+ const om=q.optionMap
+ if(a.length===b.length&&Array.isArray(om)&&om.length===a.length&&new Set(om).size===a.length&&om.every(j=>Number.isInteger(j)&&j>=0&&j<b.length)&&map.every((j,i)=>j<0||j===om[i]))om.forEach((j,i)=>map[i]=j)
  a.forEach((s,i)=>{
  const r=refs(s);if(!r)return
  const j=b.findIndex(t=>refs(t));if(j<0)return
